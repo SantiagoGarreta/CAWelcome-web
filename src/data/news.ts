@@ -15,7 +15,7 @@ export type NewsArticle = {
   category: NewsCategory;
   title: string;
   excerpt: string;
-  image: StaticImageData;
+  image: StaticImageData | string;
   imageAlt: string;
   imagePosition?: string;
   sections: { heading: string; paragraphs: string[] }[];

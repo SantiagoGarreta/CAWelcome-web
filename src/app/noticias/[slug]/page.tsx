@@ -6,29 +6,30 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { NewsCard } from "@/components/news/news-card";
-import { getNewsArticle, newsArticles } from "@/data/news";
+import { getNewsArticle, getNewsArticles } from "@/lib/sanity-news";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
-export function generateStaticParams() {
-  return newsArticles.map(({ slug }) => ({ slug }));
+export async function generateStaticParams() {
+  return (await getNewsArticles()).map(({ slug }) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const article = getNewsArticle(slug);
+  const article = await getNewsArticle(slug);
   if (!article) return { title: "Historia no encontrada | Club Atlético Welcome" };
   return {
     title: `${article.title} | Club Atlético Welcome`,
     description: article.excerpt,
     alternates: { canonical: `/noticias/${article.slug}` },
-    openGraph: { title: article.title, description: article.excerpt, images: [{ url: article.image.src }] },
+    openGraph: { title: article.title, description: article.excerpt, images: [{ url: typeof article.image === "string" ? article.image : article.image.src }] },
   };
 }
 
 export default async function ArticlePage({ params }: PageProps) {
   const { slug } = await params;
-  const article = getNewsArticle(slug);
+  const newsArticles = await getNewsArticles();
+  const article = newsArticles.find((item) => item.slug === slug);
   if (!article) notFound();
   const related = newsArticles.filter((item) => item.slug !== slug && (item.category === article.category || item.slug === newsArticles[0].slug)).slice(0, 2);
   if (related.length < 2) related.push(...newsArticles.filter((item) => item.slug !== slug && !related.includes(item)).slice(0, 2 - related.length));

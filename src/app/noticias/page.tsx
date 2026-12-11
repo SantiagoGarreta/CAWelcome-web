@@ -5,7 +5,7 @@ import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { NewsArchive } from "@/components/news/news-archive";
-import { newsArticles } from "@/data/news";
+import { getNewsArticles } from "@/lib/sanity-news";
 
 export const metadata: Metadata = {
   title: "Noticias | Club Atlético Welcome",
@@ -13,9 +13,9 @@ export const metadata: Metadata = {
   alternates: { canonical: "/noticias" },
 };
 
-const featured = newsArticles[0];
-
-export default function NewsPage() {
+export default async function NewsPage() {
+  const newsArticles = await getNewsArticles();
+  const featured = newsArticles[0];
   return (
     <>
       <Header />
@@ -55,7 +55,7 @@ export default function NewsPage() {
           </div>
         </div>
 
-        <NewsArchive />
+        <NewsArchive newsArticles={newsArticles} />
 
         <section className="bg-[var(--welcome-black)] px-6 py-20 text-white lg:px-10 lg:py-28">
           <div className="mx-auto flex max-w-7xl flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">

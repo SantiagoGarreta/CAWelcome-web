@@ -5,7 +5,7 @@ import { motion, type Variants } from "motion/react";
 import { ArrowDownRight, ArrowUpRight, ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { basketballGroups } from "@/data/content";
-import { newsArticles } from "@/data/news";
+import type { NewsArticle } from "@/data/news";
 import { NewsCard } from "@/components/news/news-card";
 import { HistoryCarousel } from "@/components/home/history-carousel";
 import { MediaPlaceholder } from "@/components/ui/placeholder";
@@ -13,7 +13,7 @@ import crecerJuntos from "../../../assets/CrecerJuntos.jpeg";
 
 const reveal: Variants = { hidden: { opacity: 0, y: 24 }, visible: { opacity: 1, y: 0, transition: { duration: .7, ease: "easeOut" } } };
 
-export function HomePage() { return <main>
+export function HomePage({ newsArticles }: { newsArticles: NewsArticle[] }) { return <main>
   <section id="inicio" className="relative flex min-h-[92svh] items-end overflow-hidden bg-[var(--welcome-black)] text-white">
     <MediaPlaceholder className="absolute inset-0 min-h-0 opacity-20" /><div className="absolute inset-0 bg-gradient-to-t from-black via-black/35 to-transparent" />
     <div className="relative mx-auto w-full max-w-7xl px-6 pb-16 pt-36 lg:px-10 lg:pb-24"><motion.div initial="hidden" animate="visible" variants={reveal} className="max-w-5xl"><p className="mb-6 text-xs font-bold uppercase tracking-[.28em] text-[var(--welcome-red-light)]">Club Atlético Welcome · Placeholder</p><h1 className="display max-w-4xl text-[clamp(3.5rem,10vw,9.5rem)] font-extrabold leading-[.83] tracking-[-.09em]">Donde la historia<br /><span className="text-[var(--welcome-red)]">sigue jugando.</span></h1><p className="mt-8 max-w-md text-base leading-7 text-white/65">Un lugar para el básquet, la comunidad y todas las generaciones que hacen Welcome.</p><div className="mt-9 flex flex-wrap gap-3"><a href="#socios" className="inline-flex items-center gap-3 rounded-full bg-[var(--welcome-red)] px-6 py-4 text-sm font-bold transition-transform hover:scale-105">Hacete socio <ArrowUpRight size={17} /></a><a href="#basquet" className="inline-flex items-center gap-3 rounded-full border border-white/30 px-6 py-4 text-sm font-bold hover:bg-white hover:text-black">Conocé Welcome <ArrowDownRight size={17} /></a></div></motion.div></div>
@@ -72,7 +72,7 @@ export function HomePage() { return <main>
         className="object-cover object-center"
       />
     </div>
-    <div className="flex flex-col justify-center px-6 py-20 lg:px-16"><p className="text-xs font-bold uppercase tracking-[.25em] text-white/65">Formativas</p><h2 className="display mt-5 text-5xl font-bold leading-[.9] tracking-[-.08em] lg:text-7xl">Crecer también es jugar.</h2><p className="mt-7 max-w-sm leading-7 text-white/75">Contenido sobre edades, actividades y propuestas pendiente de completar.</p><Link href="/basquet/formativas" className="mt-8 inline-flex items-center gap-2 text-sm font-bold underline underline-offset-8">Conocé las formativas <ArrowUpRight size={16} /></Link></div>
+    <div className="flex flex-col justify-center px-6 py-20 lg:px-16"><p className="text-xs font-bold uppercase tracking-[.25em] text-white/65">Formativas</p><h2 className="display mt-5 text-5xl font-bold leading-[.9] tracking-[-.08em] lg:text-7xl">Crecer también es jugar.</h2><p className="mt-7 max-w-sm leading-7 text-white/75">Las formativas incluyen la categoría U16 femenina, donde las jugadoras crecen y compiten con la W.</p><Link href="/basquet/formativas" className="mt-8 inline-flex items-center gap-2 text-sm font-bold underline underline-offset-8">Conocé las formativas <ArrowUpRight size={16} /></Link></div>
   </section>
 
   <section id="noticias" className="px-6 py-24 lg:px-10 lg:py-36"><div className="mx-auto max-w-7xl"><div className="flex flex-col justify-between gap-6 md:flex-row md:items-end"><SectionHeading eyebrow="Actualidad" title="Noticias." /><Link href="/noticias" className="inline-flex items-center gap-2 text-sm font-bold">Ver todas <ArrowUpRight size={16} /></Link></div><div className="mt-14 grid gap-5 md:grid-cols-3">{newsArticles.slice(0, 3).map((article, index) => <NewsCard key={article.slug} article={article} index={index} />)}</div></div></section>

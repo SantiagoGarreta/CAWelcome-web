@@ -11,7 +11,7 @@ export const navItems = [
 ];
 
 export const basketballGroups = [
-  { title: "Mayores", text: "Información del plantel y la competencia. Contenido pendiente de confirmar.", href: "/basquet/mayores", image: mayoresImage, imageAlt: "Jugador del plantel mayor de Welcome durante un partido", imagePosition: "center" },
-  { title: "Femenino", text: "El espacio para conocer el básquet femenino de Welcome.", href: "/basquet/femenino", image: femeninoImage, imageAlt: "Plantel femenino de Welcome posando en la cancha", imagePosition: "center" },
-  { title: "Formativas", text: "Crecimiento, aprendizaje y pertenencia dentro del club.", href: "/basquet/formativas", image: formativasImage, imageAlt: "Jugador de formativas de Welcome durante un entrenamiento", imagePosition: "center 22%" },
+  { title: "Mayores", text: "En preparación para la LDA 2027. El camino de regreso a Primera empieza acá.", href: "/basquet/mayores", image: mayoresImage, imageAlt: "Jugador del plantel mayor de Welcome durante un partido", imagePosition: "center" },
+  { title: "Formativas", text: "Categorías de formación del club, incluida la U16 femenina.", href: "/basquet/formativas", image: formativasImage, imageAlt: "Jugador de formativas de Welcome durante un entrenamiento", imagePosition: "center 22%" },
+  { title: "Femenino social", text: "Un espacio de básquet femenino social para compartir y jugar. La categoría U16 femenina integra las formativas.", href: "/basquet/femenino", image: femeninoImage, imageAlt: "Plantel femenino de Welcome posando en la cancha", imagePosition: "center" },
 ];

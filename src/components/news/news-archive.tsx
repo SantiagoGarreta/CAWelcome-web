@@ -3,13 +3,13 @@
 import { useState } from "react";
 import { Search, X } from "lucide-react";
 import { NewsCard } from "@/components/news/news-card";
-import { newsArticles, newsCategories, type NewsCategory } from "@/data/news";
+import { newsCategories, type NewsArticle, type NewsCategory } from "@/data/news";
 
 function normalize(value: string) {
   return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 }
 
-export function NewsArchive() {
+export function NewsArchive({ newsArticles }: { newsArticles: NewsArticle[] }) {
   const [category, setCategory] = useState<NewsCategory | "Todas">("Todas");
   const [query, setQuery] = useState("");
   const search = normalize(query.trim());
