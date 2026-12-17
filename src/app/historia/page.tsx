@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
+import { LegendLineup } from "@/components/history/legend-lineup";
 import champions1997 from "../../../assets/1997.png";
 import PisoWelcome from "../../../assets/PisoWelcome.png";
 import hinchadaBandera from "../../../assets/LaBandaEsElAguanteBandera.jpeg";
@@ -265,26 +266,7 @@ export default function HistoryPage() {
           <div className="mx-auto max-w-7xl">
             <p className="text-xs font-bold uppercase tracking-[.25em] text-[var(--welcome-red)]">Personas que dejaron huella</p>
             <h2 id="figuras-heading" className="display mt-5 max-w-4xl text-[clamp(3rem,5vw,5.5rem)] font-bold leading-[.9] tracking-[-.08em]">Nombres de una historia compartida.</h2>
-            <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-6">
-              {figures.map((figure, index) => (
-                <article key={figure.name} className={`overflow-hidden border-t-2 border-[var(--welcome-red)] bg-white lg:col-span-2 ${index === 3 ? "lg:col-start-2" : index === 4 ? "lg:col-start-4" : ""}`}>
-                  <div className="relative aspect-[4/3] bg-[#24211f]">
-                    <Image
-                      src={figure.image}
-                      alt={`${figure.name} con la camiseta de Welcome`}
-                      fill
-                      sizes="(max-width: 767px) calc(100vw - 48px), (max-width: 1279px) 33vw, 400px"
-                      className="object-cover object-top"
-                    />
-                  </div>
-                  <div className="p-7">
-                    <span className="text-xs font-bold tracking-[.2em] text-black/35">0{index + 1}</span>
-                    <h3 className="display mt-5 text-3xl font-bold tracking-[-.06em]">{figure.name}</h3>
-                    <p className="mt-4 text-sm leading-7 text-black/60">{figure.detail}</p>
-                  </div>
-                </article>
-              ))}
-            </div>
+            <LegendLineup figures={figures} />
           </div>
         </section>
 
