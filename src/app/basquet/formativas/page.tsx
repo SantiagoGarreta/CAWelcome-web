@@ -96,7 +96,7 @@ export default function FormativasPage() {
           </div>
           <div className="mt-14 flex flex-wrap items-center justify-between gap-4">
             <Link href="/#basquet" className="inline-flex rounded-full bg-[var(--welcome-red)] px-6 py-4 text-sm font-bold text-white">Volver a Básquet</Link>
-            <Link href="/#contacto" className="inline-flex rounded-full border border-[var(--welcome-red)] px-6 py-4 text-sm font-bold text-[var(--welcome-red-dark)] transition-colors hover:bg-[var(--welcome-red)] hover:text-white">Contactanos</Link>
+            <a href="https://wa.me/59892934924" target="_blank" rel="noopener noreferrer" className="inline-flex rounded-full border border-[var(--welcome-red)] px-6 py-4 text-sm font-bold text-[var(--welcome-red-dark)] transition-colors hover:bg-[var(--welcome-red)] hover:text-white">Contactanos</a>
           </div>
         </div>
       </main>

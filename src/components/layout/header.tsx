@@ -14,7 +14,7 @@ export function Header() {
       <nav className="hidden items-center gap-8 text-sm font-semibold lg:flex" aria-label="Navegación principal">
         {navItems.map((item) => <a key={item.label} className="transition-opacity hover:opacity-65" href={item.href}>{item.label}</a>)}
       </nav>
-      <Link href="/#socios" className="hidden items-center gap-2 rounded-full bg-[var(--welcome-red)] px-5 py-3 text-sm font-bold transition-transform hover:scale-105 lg:flex">Hacete socio <ArrowUpRight size={16} /></Link>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSfzShkO1uOuWFUmHe5bXVY17C2iJ9gGRWZvxkM7_jOZEiK_fQ/viewform" target="_blank" rel="noopener noreferrer" className="hidden items-center gap-2 rounded-full bg-[var(--welcome-red)] px-5 py-3 text-sm font-bold transition-transform hover:scale-105 lg:flex">Hacete socio <ArrowUpRight size={16} /></a>
       <button className="rounded-full border border-white/30 p-2 lg:hidden" onClick={() => setOpen(true)} aria-label="Abrir menú"><Menu /></button>
     </div>
     <AnimatePresence>{open && <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 bg-[var(--welcome-black)] p-6 lg:hidden">

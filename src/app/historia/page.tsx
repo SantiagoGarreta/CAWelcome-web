@@ -64,14 +64,14 @@ const figures = [
     image: fefoRuiz,
   },
   {
-    name: "Esteban Batista",
-    detail: "Formado en Welcome, debutó en el primer equipo antes de iniciar una extensa carrera internacional. En 2005 se convirtió en el primer uruguayo en jugar en la NBA, con Atlanta Hawks, y defendió a la selección durante dos décadas.",
-    image: estebanBatista,
-  },
-  {
     name: "Osky Moglia",
     detail: "Hijo de Óscar Moglia, continuó el legado familiar con la camiseta de Welcome. Integró el plantel que conquistó cuatro Campeonatos Federales consecutivos entre 1997 y 2000 y también representó a la selección uruguaya.",
     image: oskyMoglia,
+  },
+  {
+    name: "Esteban Batista",
+    detail: "Formado en Welcome, debutó en el primer equipo antes de iniciar una extensa carrera internacional. En 2005 se convirtió en el primer uruguayo en jugar en la NBA, con Atlanta Hawks, y defendió a la selección durante dos décadas.",
+    image: estebanBatista,
   },
   {
     name: "Gustavo “Panchi” Barrera",
@@ -265,9 +265,9 @@ export default function HistoryPage() {
           <div className="mx-auto max-w-7xl">
             <p className="text-xs font-bold uppercase tracking-[.25em] text-[var(--welcome-red)]">Personas que dejaron huella</p>
             <h2 id="figuras-heading" className="display mt-5 max-w-4xl text-[clamp(3rem,5vw,5.5rem)] font-bold leading-[.9] tracking-[-.08em]">Nombres de una historia compartida.</h2>
-            <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-6">
               {figures.map((figure, index) => (
-                <article key={figure.name} className="overflow-hidden border-t-2 border-[var(--welcome-red)] bg-white">
+                <article key={figure.name} className={`overflow-hidden border-t-2 border-[var(--welcome-red)] bg-white lg:col-span-2 ${index === 3 ? "lg:col-start-2" : index === 4 ? "lg:col-start-4" : ""}`}>
                   <div className="relative aspect-[4/3] bg-[#24211f]">
                     <Image
                       src={figure.image}
@@ -300,22 +300,6 @@ export default function HistoryPage() {
           </div>
         </section>
 
-        <aside className="px-6 py-10 text-sm lg:px-10" aria-label="Fuentes de la historia">
-          <div className="mx-auto max-w-7xl border-t border-black/15 pt-7">
-            <p className="font-bold">Fuentes</p>
-            <div className="mt-3 flex flex-col gap-2 text-black/60 sm:flex-row sm:flex-wrap sm:gap-6">
-              <a className="underline underline-offset-4 hover:text-black" href="https://www.elpais.com.uy/ovacion/basquetbol/el-garage-de-los-suenos-la-historia-de-welcome-un-gigante-del-basquetbol-uruguayo-que-cumple-97-anos" target="_blank" rel="noopener noreferrer">El País · El garaje de los sueños</a>
-              <a className="underline underline-offset-4 hover:text-black" href="https://en.wikipedia.org/wiki/Club_Atl%C3%A9tico_Welcome" target="_blank" rel="noopener noreferrer">Wikipedia · Club Atlético Welcome</a>
-              <a className="underline underline-offset-4 hover:text-black" href="https://www.fiba.basketball/es/news/bclamericas-21-22-news-santiago-moglia-con-el-basquetbol-en-la-sangre" target="_blank" rel="noopener noreferrer">FIBA · La familia Moglia</a>
-              <a className="underline underline-offset-4 hover:text-black" href="https://www.fiba.basketball/es/news/americup-2021-qualifiers-news-panchi-barrera-precise-passes-and-a-perfect-smile" target="_blank" rel="noopener noreferrer">FIBA · Panchi Barrera</a>
-              <a className="underline underline-offset-4 hover:text-black" href="https://www.fiba.basketball/en/news/2021-class-of-fiba-hall-of-fame-oscar-moglia" target="_blank" rel="noopener noreferrer">FIBA · Óscar Moglia</a>
-              <a className="underline underline-offset-4 hover:text-black" href="https://www.montevideo.com.uy/Archivo/Las-40-de-Fefo-Ruiz--Tato-Lopez-fue-el-mejor-basquetbolista-de-America-Latina--uc668243" target="_blank" rel="noopener noreferrer">Montevideo Portal · Fefo Ruiz</a>
-              <a className="underline underline-offset-4 hover:text-black" href="https://www.fiba.basketball/es/news/basketballworldcup-2023-americas-qualifiers-news-esteban-batista-retires-from-uruguay-s-national-team-i-was-happy-defending-my-country-s-jersey" target="_blank" rel="noopener noreferrer">FIBA · Esteban Batista</a>
-              <a className="underline underline-offset-4 hover:text-black" href="https://www.elobservador.com.uy/nota/welcome-1999-despejo-el-camino-para-el-tetra-202074175454" target="_blank" rel="noopener noreferrer">El Observador · Osky Moglia y el tetra</a>
-              <a className="underline underline-offset-4 hover:text-black" href="https://www.elobservador.com.uy/nota/panchi-barrera-el-jugador-espectaculo-20151120500" target="_blank" rel="noopener noreferrer">El Observador · Panchi Barrera</a>
-            </div>
-          </div>
-        </aside>
       </main>
       <Footer />
     </>
